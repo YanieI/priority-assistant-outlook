@@ -1,0 +1,175 @@
+优先助手｜安装与交接说明
+交接日期：2026-11-27（北京时间）
+功能版本 v0.7.1，Outlook 清单版本 0.7.1.0
+
+一、这次交付什么
+
+“在 Outlook 定位原件”会打开来源邮件。旧导入记录缺少可用标识时，复制搜索词到 Outlook 查找，核对发件人和日期后，将该邮件的网页地址粘贴到“关联 Outlook 原件”并保存。下次点击即可打开原件。要找具体一句，可复制依据原句，在打开的原件中按 Ctrl+F 查找。
+
+在偏好页展开“身份背景”。身份是自由输入框，直接写下你实际承担的身份（例如“数据库系统课程的学生”“实验室组会报告人”），用逗号分隔或按回车逐个确认；标签旁的 × 可移除。每个身份可单独填写任务需求，点击“保存身份与需求”并保存修改。
+
+下方的“助手对身份的推断”只是建议：已配置模型时会抽取当前范围最多 16 封邮件样本交给模型，未配置时退回本地规则。每条建议都带邮件原文依据，可选择“采用”“不准确”或“改写成…”。反馈保存在本机并随下次推断一起发给模型；可在“已保存的身份反馈”逐条撤销。身份只由你确认，助手不会替你填写，也不会把招聘、招募类邮件当成你的身份。修改身份或需求后请重新分析。模型按邮件主题归类，按原文分工和当前身份生成建议。待办页可按“与我有关”“归属待确认”“其他角色参考”筛选。
+
+在概览点“刷新汇总”，核对范围和服务商后发送。历史导入与收件箱读取位于“邮件来源与导入”。偏好页可预览相关邮件、查看有来源的建议，再保存修改。
+
+该包包含本机 HTTPS 服务、Outlook 网页加载项、测试和安装脚本。同一浏览器用同一账号新开 Outlook 网页或重开助手时，助手会优先显示该邮箱已导入的邮件。
+
+每位使用者需要在自己的 Windows 电脑运行本机服务。manifest.xml 固定连接 https://127.0.0.1:3210，因此只把清单上传到 Outlook、或仅转发一个 ZIP，都不等于本机服务已经配置完成。
+
+不需要安装 Codex。发布包不包含本机 .env、API 密钥、证书及其私钥、真实邮件、个人缓存或含真实邮件的截图。请直接分享这个交接 ZIP；接手者在自己的电脑生成配置和证书。原电脑的邮件、待办、偏好不会随包迁移。
+
+二、接手者安装步骤（Windows + Outlook 网页版）
+
+1. 安装运行环境
+   - Node.js 22 或更新的受支持 LTS 版本：https://nodejs.org/en/download
+   - PowerShell 7.6 LTS：https://learn.microsoft.com/en-us/powershell/scripting/install/install-powershell-on-windows
+   安装后重新打开终端，运行 node --version 和 pwsh --version 确认能找到命令。
+   Windows 自带的 PowerShell 5.1 不能代替这里的 PowerShell 7；7.0/7.1 也缺少所需的证书 API。
+   本项目没有第三方 npm 依赖，无需 npm install。Python 仅供开发者重新打包，不是使用插件的依赖。
+
+2. 完整解压 ZIP
+   将整个 priority-assistant-addin 文件夹解压到可长期保存的位置。进入同时含 manifest.xml、start.cmd 和 setup-outlook.cmd 的目录。不要直接在压缩包预览窗口里运行脚本。
+
+3. 准备本机 HTTPS
+   双击 setup-outlook.cmd。成功后生成 certs 文件夹和本机 .env。
+   这一步只准备文件，尚未信任证书，也尚未安装 Outlook 加载项。
+
+4. 信任这台电脑刚生成的开发证书
+   在项目目录打开终端，运行：
+
+   pwsh -NoProfile -File .\scripts\trust-outlook-certificate.ps1
+
+   核对证书名称 Priority Assistant Local Development CA、有效期及指纹。确认后，将脚本显示的完整 Expected SHA-1 thumbprint 粘贴到提示位置，按回车；Windows 若显示证书确认窗口，也需由安装者审阅确认。
+   指纹可与本机 certs/certificate-info.json 的 thumbprint 核对。必须用这台电脑本次生成的值，不要复制别人的指纹。
+   脚本只写入当前 Windows 用户的信任根证书库；它不会信任任意外部证书，也不会写入全机器证书库。若电脑的组织策略禁止此操作，请交由管理员处理。
+
+5. 启动服务并检查
+   双击 start.cmd，使用插件期间保持这个窗口运行。
+   在 Edge 中打开 https://127.0.0.1:3210/ ，页面应正常加载且没有证书错误。
+   不要通过跳过证书验证来代替上一步。首次信任后若浏览器未更新状态，可以重启浏览器再试。
+   在项目目录运行诊断：
+
+   pwsh -NoProfile -File .\scripts\diagnose-outlook.ps1
+
+   本地清单、TLS 和 HTTPS 检查应通过。尚未配置模型或 Graph 时，相应 configured/connected 为 False 是预期状态，不妨碍当前邮件读取或文件导入。
+
+6. 添加到 Outlook
+   在同一浏览器登录要使用的 Outlook 邮箱，然后打开：
+   https://aka.ms/olksideload
+
+   等待加载项管理窗口出现，依次选择：
+   我的加载项（My add-ins）→ 自定义加载项（Custom Addins）→ 添加自定义加载项 → 从文件添加（Add from File）。
+
+   选择解压后项目目录里的 manifest.xml，审阅显示的权限后完成安装。
+   这里上传的是 XML 清单，不是 ZIP。当前清单的权限为 ReadItem（当前邮件），安装它不会自动获得整个邮箱的 Graph 权限。
+   若目标账号已显示“已添加”，先尝试重开助手；无需为了更新本地网页代码反复安装同一清单。
+
+7. 在 Outlook 中验证
+   回到 https://outlook.cloud.microsoft/mail/ ，打开一封普通邮件，在邮件操作栏的“应用 / Apps”中选择“优先助手”。必要时刷新 Outlook 后重新打开邮件。
+   如有导入记录，先核对导入总数。点击“查看当前邮件”可查看选中邮件的主题、发件人和原文。点“查看已导入邮件”返回完整列表。
+   偏好页的身份字段应可直接输入文字；输入后按回车会生成标签，标签的 × 可移除。
+   单独打开本机页面能证明服务可用，但无法验证 Office.js 当前邮件读取；这项验证必须在 Outlook 内完成。
+
+日常再次使用：先启动 start.cmd，再打开 Outlook 和“优先助手”。新电脑或新 Windows 用户需重新完成环境及证书准备。开发证书有效期约 90 天，续期见 README.md。
+
+可选的后台自动启动：在本项目目录用 PowerShell 7 执行 pwsh -NoProfile -File scripts/set-autostart.ps1，为当前 Windows 用户创建登录启动快捷方式。立即后台启动运行 pwsh -NoProfile -File scripts/start-background.ps1；重复运行不会启动第二份服务。取消登录启动使用 pwsh -NoProfile -File scripts/set-autostart.ps1 -Disable。日志保存在 .local 文件夹。在 .env 中启用 MAIL_REMEMBER_LOGIN=true 后，续期凭据通过 Windows 当前用户加密保存，重启后打开同一邮箱即可自动恢复并读取全部收件箱。断开登录会删除保存的凭据。
+
+三、功能现状与配置边界
+
+【已实现，原环境有真实 Outlook 验证】
+- 在 Outlook 中加载面板、读取当前打开的邮件、切换邮件更新、核查原文。
+- 真实日期与本地分类、候选待办整理；无模型配置时使用本地规则。
+- 对缺失或错误 Client ID 的连接提示；不会把假数据当成已连接的邮箱。
+
+【已实现，可在本地使用】
+- 身份自由输入；按邮件推断身份建议（模型或本地规则），每条建议需逐字依据；采用/不准确/改写成三种反馈可撤销。未配置模型时输入框照常可用。
+- “导入历史邮件”：一次选择多个 .eml 或 .mbox 文件，每个不超过 50 MiB。
+- 默认最近 7 天，可自选起止日期或全部历史；没有有效日期的邮件仅在全部历史中纳入。
+- 文件按内容去重；不导入附件；正文超过 20,000 个 Unicode 字符会截断并提示。
+- 待办、人工纠正与偏好保存在该浏览器，按账号/来源区分。导入记录可通过“查看已导入邮件”恢复。
+- 当前不支持 PST、OST、MSG 文件。
+
+【代码已实现，但未完成真实邮箱授权验收】
+- Graph 收件箱批量读取、历史分页、日期范围及面板可见时每 60 秒检查变化。
+- 范围限于 Inbox，不包含其他文件夹；默认最近 7 天，也可选择全部历史。
+- 关闭或隐藏面板会停止自动轮询，不是常驻云端实时推送服务。
+- 需要一个有效的 Microsoft 应用身份及邮箱用户的登录授权。此前原测试账号进入 Entra 管理页面出现 401 / 权限不足，不能把这理解成加载项安装失败，也不能据此推断所有账号都不允许授权。
+- 开发方可以统一注册适合目标用户的应用并预配置，使用者再登录授权；不必让每个最终用户自行注册。学校可能另行要求管理员批准应用或登录方式。
+
+【模型分析】
+- 支持配置兼容 Chat Completions 的模型接口地址、模型名和 API Key。
+- 原验收环境没有配置真实模型，不包含真实模型分析成功的验收结论。
+- 在“连接与 API 设置”保存配置后，先用“检查密钥”确认服务商是否接受这把密钥（只请求 /models，不生成文字），再用“测试已保存接口”确认模型名和接口可用。密钥输入框保存后会被清空，这是正常的：页面用末 4 位、长度、指纹和保存时间说明本机存的是哪把密钥，密钥本身不会回传。若提示 HTTP 504/502，那是服务商或网关问题，不等于密钥失效。
+- 邮件只有在使用者确认“发送并分析”后才会交给配置的模型。
+- GPT/其他模型 API 的密钥不会赋予 Outlook 邮箱访问权限。
+
+【仅讨论过、尚未实现】
+- Outlook 多选邮件批量读取。
+- Edge/Chrome 辅助扩展读取网页。
+- 经典 Outlook COM 本机读取桥接。
+- 独立桌面应用、统一多人云端服务、后台通知。
+
+四、让整个收件箱真正接通（开发交接重点）
+
+1. 由具备权限的开发方或组织注册 Microsoft Entra 应用，确定支持学校组织账号、多个组织，还是个人 Microsoft 账号。
+2. 现有实现是设备码公共客户端登录：启用 Allow public client flows，不需要客户端密钥。
+3. 配置 Microsoft Graph 委托权限 User.Read、Mail.Read、offline_access；按租户策略完成用户同意或管理员批准。
+4. 在助手的“连接 Microsoft 收件箱”中填写应用 Client ID 和匹配的 Tenant ID。单租户用该目录实际 ID；多租户 organizations/common 必须与应用支持的账号类型相符。Client ID 不是邮箱地址、模型密钥或清单内的加载项 ID。
+5. 保存后点击连接，在 Microsoft 页面完成本次设备码登录与授权。看到实际账号信息后，再测试最近 7 天、自选日期和全部历史读取。
+6. 确认翻页无遗漏、重复读取去重、切换账号隔离、隐藏/关闭面板停止轮询。只有真实账号完成这些步骤后，才能把整箱读取标记为验收通过。
+
+本地服务的访问令牌保存在内存中。启用 MAIL_REMEMBER_LOGIN=true 后，续期凭据加密保存在 .local/mail-session.dpapi，重启后可自动恢复；微软撤销授权或要求重新验证时仍需登录。不要把 .local 文件夹放进发布包或发送给他人。当前服务面向每人独立运行的本机实例；不要直接把现有服务公开部署为多人共享服务。若改为统一服务，需要增加每个用户的会话隔离、凭据存储和部署设计。
+
+五、常见问题
+
+- 无法找到 node / pwsh：安装运行环境，确认 PATH，重新打开终端。接手者不需要安装 Codex。
+- 提示脚本被禁止运行或未签名：先核实文件来源并按这台电脑的组织策略处理，必要时联系管理员；不要全局关闭执行策略。
+- setup 报没有匹配的 GetBytes 或证书方法：PowerShell 过旧，使用 7.6 LTS。
+- 面板空白或 localhost 连接失败：确认 start.cmd 正在运行、端口 3210 没被其他程序占用，再执行诊断脚本。
+- 证书错误：在当前 Windows 用户下核对新生成的证书、信任状态和有效期，不要使用其他电脑的私钥/证书。
+- 找不到自定义加载项：使用官方侧载入口并确认登录了正确邮箱；组织若禁用侧载，需要管理员允许。
+- 显示“已添加”但整箱读取不了：先验证当前邮件，再检查 Graph Client ID 和登录状态；安装清单和整箱授权是独立步骤。
+- Entra 401 / 无权限：检查账号和目录，必要时让组织管理员或有权限的项目开发方完成应用注册；不是反复重装加载项可以解决的问题。
+- 导入后没有邮件：检查默认 7 天是否排除了旧邮件；旧档案可选自定日期或全部历史，缺失日期的邮件需选择全部历史。
+- 换电脑后没有原来的待办：浏览器本地存储未随源码包迁移，这是当前实现的预期行为。
+
+六、开发入口与验收记录
+
+主要文件：
+  public/app.js                 界面、数据流、导入和连接操作
+  public/office.js              当前 Outlook 邮件读取
+  public/mail-import.js         EML / MBOX 解析
+  public/mail-range.js          默认 7 天与自定义日期范围
+  public/identity.js            身份建议、逐字依据校验与身份反馈
+  public/storage.js             浏览器数据持久化
+  server.mjs                   本机 HTTPS、Graph 设备码登录/读取、模型代理
+  manifest.xml                 Outlook 加载项声明与入口
+  .env.example                 配置模板，没有真实密钥
+  tests/                       自动化回归
+  scripts/                     HTTPS 准备、信任、诊断和源码打包
+  verification/v0.7.1/         本版验收说明
+  README.md                    完整实现说明、续期/卸载与 Microsoft 配置参考
+
+在项目目录运行：
+  npm test
+  node scripts/validate-manifest.mjs
+
+本版的验证范围见 verification/v0.7.1/验收记录.md。
+
+有 Python 3 的开发者可重新打包：
+  python scripts/package-release.py
+脚本仅收集允许分发的源码及文档，输出到项目文件夹的上一级目录。
+
+七、官方参考（2026-11-24 核对）
+
+Outlook 从文件添加清单：
+https://learn.microsoft.com/en-us/office/dev/add-ins/outlook/sideload-outlook-add-ins-for-testing
+Node.js 下载：
+https://nodejs.org/en/download
+PowerShell 安装与支持周期：
+https://learn.microsoft.com/en-us/powershell/scripting/install/install-powershell-on-windows
+https://learn.microsoft.com/en-us/powershell/scripting/install/powershell-support-lifecycle
+Microsoft 设备码登录：
+https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-device-code
+Microsoft Graph Mail.Read 权限：
+https://learn.microsoft.com/en-us/graph/permissions-reference#mailread
