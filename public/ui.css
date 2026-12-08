@@ -1,0 +1,297 @@
+/* Visual layer for the live Outlook pane. Legacy preview styles stay in styles.css. */
+:root {
+  font-family: "Inter", "Noto Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  font-synthesis: none;
+  font-size: 14px;
+  color: #202c3e;
+  background: #f5f7fa;
+  --blue: #245ec7;
+  --line: #e4e8ee;
+  --muted: #626f81;
+  --soft: #f5f7fa;
+  --shadow: 0 12px 40px #25364d0d;
+}
+
+.live-app {
+  --muted: #626f81;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.live-app button, .live-app input, .live-app textarea, .live-app select { line-height: 1.5; }
+.live-app button {
+  min-height: 36px;
+  padding: 8px 12px;
+  border-color: #dbe1e9;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.live-app button:hover { background: #f2f5fa; border-color: #b8c6db; }
+.live-app button:active { background: #eaf0f9; }
+.live-app button:disabled { opacity: .5; }
+.live-app .primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+.live-app .primary:hover { background: #1d50af; border-color: #1d50af; }
+.live-app .text-btn { color: var(--blue); background: transparent; border: 0; padding: 6px 2px; }
+.live-app .text-btn:hover { background: #edf3ff; }
+.live-app :is(button, a, input, select, textarea, summary):focus-visible {
+  outline: 3px solid #8ab3f4;
+  outline-offset: 2px;
+}
+.live-app .small, .live-app small { font-size: 12px; line-height: 1.7; }
+.live-app p { line-height: 1.8; }
+.live-app .row { min-width: 0; }
+.live-app .row > * { min-width: 0; }
+.live-app .assistant { background: #f7f8fb; container-type: inline-size; container-name: assistant-pane; }
+
+/* Keep status under the name so the header also fits a 320 px task pane. */
+.live-app .assistant-header {
+  flex: none;
+  gap: 11px;
+  min-height: 80px;
+  padding: 16px 20px;
+  border: 0;
+  background: #fff;
+}
+.live-app .brand-icon {
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: var(--blue);
+  box-shadow: none;
+  font-size: 24px;
+  line-height: 1;
+}
+.live-app .brand-icon:after { width: 7px; height: 7px; bottom: 6px; right: 5px; }
+.live-app .assistant-header h1 { font-size: 18px; font-weight: 700; letter-spacing: 0; line-height: 1.4; }
+.live-app .status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  margin-top: 2px;
+  background: none;
+  color: #526777;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.live-app .status:before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #32846b; }
+.live-app .status.busy { color: #8a650d; }
+.live-app .status.busy:before { background: #b68a24; }
+.live-app .connection-btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; color: #526174; background: #fff; white-space: nowrap; font-size: 12px; }
+.live-app .connection-btn svg { width: 15px; height: 15px; margin: 0; }
+.live-app .nav {
+  flex: none;
+  gap: 4px;
+  margin: 0;
+  padding: 0 16px 12px;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+.live-app .nav button { padding: 9px 4px; min-height: 38px; border-radius: 8px; background: transparent; color: #687589; font-size: 13px; gap: 7px; }
+.live-app .nav button:hover { background: #f4f6fa; }
+.live-app .nav button.active { color: var(--blue); background: #eaf1ff; font-weight: 600; }
+.live-app .nav button.active:after { display: none; }
+.live-app .nav button svg { width: 16px; height: 16px; }
+.live-app .utility { flex: none; padding: 4px 20px; background: #fff; border-bottom: 1px solid var(--line); }
+.live-app .utility .text-btn { min-height: 30px; font-size: 12px; font-weight: 400; color: #65748a; }
+.live-app .footer { flex: none; flex-wrap: wrap; gap: 2px 12px; padding: 9px 20px; font-size: 11px; line-height: 1.5; color: var(--muted); }
+.live-app .page { padding: 24px 20px 32px; scrollbar-width: thin; scrollbar-color: #c6cfda transparent; overflow-wrap: anywhere; scroll-behavior: auto; }
+.live-app .page h2 { color: #202c3e; font-size: 23px; font-weight: 700; line-height: 1.45; letter-spacing: -.4px; }
+.live-app .page h3 { font-size: 15px; font-weight: 600; line-height: 1.6; }
+.live-app .page-heading { gap: 10px; margin-bottom: 18px; }
+.live-app .page-heading > button { flex: none; }
+.live-app .section-label { margin-bottom: 4px; font-size: 12px; color: #738096; }
+.live-app .page-subtitle { font-size: 13px; line-height: 1.75; margin-top: 8px; color: var(--muted); }
+.live-app .section-heading { margin: 24px 0 12px; gap: 10px; flex-wrap: wrap; }
+.live-app .section-heading > .text-btn { font-size: 12px; }
+.live-app .count { padding: 1px 7px; border-radius: 6px; color: #607087; background: #e9edf4; font-size: 12px; font-variant-numeric: tabular-nums; }
+
+/* Neutral surfaces let the summary and urgency colours carry the emphasis. */
+.live-app :is(.card, .email-card, .task-card, .today-list, .profile-box, .focus-panel, .source-controls, .received-groups, .legend, .identity-panel, .related-row, .advice-card) {
+  background: #fff;
+  border-color: var(--line);
+  border-radius: 12px;
+}
+.live-app :is(.card, .profile-box, .focus-panel, .identity-panel) { padding: 18px; }
+.live-app .card > p:last-child { margin-bottom: 0; }
+.live-app .card > p { margin: 10px 0; color: #526174; font-size: 13px; }
+.live-app .setup-prompt { margin-bottom: 24px; }
+.live-app .setup-prompt p { margin: 8px 0 14px; }
+.live-app .summary { margin: 0 0 24px; padding: 18px; border: 1px solid #dce7fb; border-radius: 12px; background: #eef4ff; }
+.live-app .summary h3 { margin: 0; color: #2452a1; font-size: 14px; font-weight: 600; }
+.live-app .summary > p { font-size: 13px; line-height: 1.75; margin: 0 0 10px; color: #34465f; }
+.live-app .summary small { display: block; font-size: 12px; color: #65758c; line-height: 1.6; }
+.live-app .summary-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin: 0 0 12px; }
+.live-app .summary-source-tag { padding: 2px 8px; border-radius: 999px; background: #dfeaff; color: #2452a1; font-size: 11px; font-weight: 500; white-space: nowrap; }
+.live-app .summary-metrics { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+.live-app .summary-metric { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 6px; border: 1px solid #dce6f7; background: #fff; color: #4d5f78; font-size: 12px; line-height: 1.4; }
+.live-app .summary-metric strong { font-weight: 600; font-variant-numeric: tabular-nums; }
+.live-app .summary-metric.is-mine { border-color: #c5d9fb; color: #204d9c; background: #fff; }
+.live-app .summary-metric.is-urgent { border-color: #f3c8d2; color: #b5354e; background: #fff6f8; }
+.live-app .summary-metric.is-check { border-color: #eedbb0; color: #8c6212; background: #fffbf0; }
+.live-app .summary-metric.is-focus { border-color: #eadfae; color: #876314; background: #fffdf4; }
+.live-app :is(.summary, .summary-modal-body) .summary-lead { font-size: 12px; color: #4e6483; margin: 0 0 10px; line-height: 1.6; }
+.live-app :is(.summary, .summary-modal-body) .summary-plain,
+.live-app :is(.summary, .summary-modal-body) .summary-empty { font-size: 13.5px; line-height: 1.8; margin: 0 0 10px; color: #2d3e57; }
+.live-app :is(.summary, .summary-modal-body) .summary-section-title { margin: 0 0 8px; font-size: 12px; font-weight: 600; color: #4e6483; line-height: 1.5; }
+.live-app .summary-points { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.live-app .summary-point { padding: 10px 12px; border-radius: 9px; border: 1px solid #dbe6f8; border-left: 3px solid #96b4e8; background: #ffffffeb; }
+.live-app .summary-point.is-mine { border-left-color: #245ec7; }
+.live-app .summary-point.is-check { border-left-color: #d29c26; }
+.live-app .summary-point.is-other { border-left-color: #b4c0d1; background: #f8faff; }
+.live-app .summary-point.is-mail { border-left-color: #5b89d6; }
+.live-app .summary-point-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
+.live-app .summary-tag, .live-app .summary-inline-tag { display: inline-block; padding: 1px 6px; border-radius: 5px; font-size: 11px; font-weight: 600; line-height: 1.5; background: #edf2f9; color: #53657e; }
+.live-app .summary-tag.is-mine, .live-app .summary-inline-tag.is-mine { background: #e8f0ff; color: #204d9c; }
+.live-app .summary-tag.is-check, .live-app .summary-inline-tag.is-check { background: #fff4d8; color: #8c6212; }
+.live-app .summary-tag.is-other, .live-app .summary-inline-tag.is-other { background: #eef1f6; color: #627186; }
+.live-app .summary-batch-pill { display: inline-block; padding: 1px 6px; border-radius: 5px; font-size: 11px; color: #5b7191; background: #f0f4fb; }
+.live-app .summary-point-title { display: block; font-size: 13px; font-weight: 600; color: #202c3e; line-height: 1.55; margin-bottom: 3px; }
+.live-app .summary-point .summary-point-text { margin: 0; font-size: 13px; line-height: 1.72; color: #2e4058; overflow-wrap: anywhere; }
+.live-app .summary-more { margin-top: 10px; }
+.live-app .summary-more > summary { color: var(--blue); font-size: 12px; font-weight: 500; padding: 4px 0; user-select: none; }
+.live-app .summary-more-body { margin-top: 8px; display: grid; gap: 8px; }
+.live-app .summary-batch { padding: 10px 12px; border-radius: 9px; border: 1px solid #dce5f4; background: #fff; }
+.live-app .summary-batch-head { margin: 0 0 6px; font-size: 12px; font-weight: 600; color: #2452a1; }
+.live-app .summary-batch-list { margin: 0; padding-left: 16px; font-size: 12.5px; line-height: 1.7; color: #3c4d66; }
+.live-app .summary-batch-list li + li { margin-top: 5px; }
+.live-app .summary-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.live-app .summary-foot .text-btn { margin: 0; min-height: 30px; font-size: 12px; }
+.live-app .summary-stale-note { margin: 10px 0 0; padding: 8px 10px; border-radius: 8px; background: #fff8e9; color: #866523; font-size: 12px; line-height: 1.65; }
+.live-app .summary-modal-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 9px 12px; margin: 0 0 12px; border-radius: 9px; background: #f4f7fc; color: #526174; font-size: 12px; line-height: 1.6; }
+.live-app .dialog-body .summary-points { padding-left: 0; list-style: none; }
+.live-app .dialog-body .summary-points li + li { margin-top: 0; }
+.live-app .dialog-body .summary-point { background: #f7f9fd; border-top-color: #e3eaf5; border-right-color: #e3eaf5; border-bottom-color: #e3eaf5; }
+.live-app .dialog-body .summary-point.is-other { background: #f9fafc; }
+.live-app .dialog-body .summary-batch { background: #fafcff; }
+.live-app .dialog-body .summary-batch-list { padding-left: 18px; font-size: 12.5px; line-height: 1.7; color: #3c4d66; }
+.live-app .dialog-body .summary-batch-list li + li { margin-top: 5px; }
+.live-app .range-disclosure { margin: 14px 0 10px; padding-top: 10px; border-top: 1px solid #dce5f5; color: #536a8b; font-size: 12px; }
+.live-app .range-disclosure p { font-size: 12px; line-height: 1.8; }
+.live-app details > summary { cursor: pointer; line-height: 1.7; }
+.live-app :is(.source-controls, .received-groups, .legend) { margin: 14px 0; padding: 13px 16px; font-size: 13px; }
+.live-app .legend small { font-size: 12px; }
+.live-app .legend p { font-size: 12px; color: var(--muted); }
+.live-app .empty { border: 1px dashed #dce2eb; border-radius: 12px; padding: 26px 16px; background: #fff; font-size: 13px; color: var(--muted); }
+.live-app .empty strong { color: #526174; font-size: 13px; font-weight: 500; margin-bottom: 6px; }
+.live-app .today-list button { padding: 14px 16px; min-height: 52px; }
+.live-app .today-list b { font-size: 14px; color: var(--blue); }
+.live-app .today-list span:last-child { color: #8490a2; }
+.live-app .notice { padding: 12px 14px; font-size: 12px; border-radius: 9px; line-height: 1.85; color: #4a648c; background: #eef4ff; }
+.live-app .notice.warning { color: #866523; background: #fff8e9; }
+.live-app .notice.error { color: #a33846; background: #fff0f1; }
+.live-app .email-card { padding: 16px; margin-bottom: 12px; }
+.live-app .email-card > .row { gap: 8px; }
+.live-app .email-card > .row > .row { flex-wrap: wrap; gap: 6px; }
+.live-app .email-card h4, .live-app .task-card h4 { margin: 12px 0 8px; font-size: 15px; font-weight: 600; line-height: 1.65; color: #253349; }
+.live-app .email-card p { color: #526174; font-size: 13px; line-height: 1.85; }
+.live-app .email-card .small { font-size: 12px; color: var(--muted); }
+.live-app .email-card .actions { margin-top: 12px; gap: 6px 12px; padding-top: 8px; border-color: #edf0f5; }
+.live-app .email-card .actions .text-btn { font-size: 12px; min-height: 32px; font-weight: 500; }
+.live-app .category { color: #536a8b; font-size: 12px; font-weight: 500; }
+.live-app .source-pill { padding: 2px 6px; border-radius: 5px; color: #67758a; background: #f0f3f7; font-size: 11px; }
+.mail-deadlines { display: flex; flex-wrap: wrap; gap: 5px 8px; padding: 0; margin: 8px 0 10px; list-style: none; }
+.mail-deadlines li { padding: 4px 8px; border-radius: 5px; background: #fff4d7; color: #735209; font-size: 12px; }
+.live-app .star { font-size: 11px; color: #946d12; }
+.live-app .badge { padding: 3px 7px; border-radius: 6px; font-size: 11px; line-height: 1.5; font-weight: 500; }
+.live-app .badge.red { color: #ba3952; background: #fff0f3; }
+.live-app .badge.yellow { color: #926819; background: #fff5dc; }
+.live-app .badge.green { color: #22765e; background: #eaf6f0; }
+.live-app .badge.gray { color: #627186; background: #f0f3f7; }
+.live-app .task-card { padding: 16px; }
+.live-app .task-card.done h4 { color: #8591a2; }
+.live-app .task-date { color: #50688b; font-size: 13px; }
+.live-app .task-actions { flex-wrap: wrap; justify-content: flex-start; gap: 8px; }
+.live-app .task-status-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-inline-start: auto; }
+.live-app .task-status-actions button { white-space: nowrap; }
+.live-app .confirm-mine-btn { color: #204d9c; background: #edf3ff; border-color: #c2d6f8; }
+.live-app .confirm-mine-btn:hover { background: #dfeaff; border-color: #9ebef2; }
+.live-app .confirm-mine-btn:active { background: #d4e3fd; }
+.live-app .task-actions button { font-size: 12px; }
+.live-app .task-group > h4 { font-size: 13px; font-weight: 500; margin: 18px 0 10px; }
+
+/* Forms share one comfortable reading and control scale. */
+.live-app .field { gap: 7px; margin: 18px 0; }
+.live-app .field > :is(span, label) { color: #39485c; font-size: 13px; font-weight: 500; }
+.live-app .field :is(input, textarea, select), .live-app input.search, .live-app .select {
+  min-height: 40px;
+  padding: 10px 12px;
+  border: 1px solid #d6dee9;
+  border-radius: 8px;
+  color: #27374f;
+  background: #fff;
+  font-size: 13px;
+}
+.live-app input::placeholder, .live-app textarea::placeholder { color: #8792a2; opacity: 1; }
+.live-app .field textarea { line-height: 1.8; min-height: 104px; }
+.live-app .field > p { margin: 2px 0 0; }
+.live-app .search { margin-top: 18px; }
+.live-app .segmented { margin: 18px 0; padding: 4px; gap: 3px; background: #eaf0f6; border: 0; border-radius: 10px; }
+.live-app .segmented button { min-width: 0; min-height: 34px; padding: 7px 6px; border-radius: 7px; font-size: 12px; color: #627186; }
+.live-app .segmented button.active { color: var(--blue); background: #fff; box-shadow: 0 1px 4px #223b5b10; }
+.live-app .filters { gap: 7px; margin: 12px 0; }
+.live-app .chip { min-height: 32px; padding: 5px 10px; border-radius: 7px; font-size: 12px; color: #5f6e82; background: #fff; }
+.live-app .chip.active { color: var(--blue); border-color: #b5ccf1; background: #edf3ff; }
+.live-app .profile-box summary { gap: 12px; }
+.live-app .profile-box summary b { flex: none; font-weight: 500; font-size: 12px; }
+.live-app .profile-box summary strong { font-size: 15px; font-weight: 600; }
+.live-app .focus-panel { border-color: #d9e4f4; }
+.live-app .identity-panel { background: #f0f4fa; }
+.live-app .identity-card { border-color: #e0e6ef; border-radius: 9px; }
+.live-app .identity-hints, .live-app .identity-evidence { color: var(--muted); }
+.live-app .role-chip { background: #edf3ff; border-color: #d7e4fa; color: #335d9c; font-size: 12px; border-radius: 7px; padding: 3px 5px 3px 9px; }
+.live-app .role-chip .chip-x { min-height: 26px; min-width: 24px; font-size: 16px; }
+.live-app .rule-row { gap: 12px; }
+.live-app .rule-row select { min-height: 34px; font-size: 12px; background: #fff; }
+
+/* The modal scrolls only its body; actions remain reachable in short panes. */
+.live-app dialog { width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 32px); border: 1px solid #dce3ed; border-radius: 16px; box-shadow: 0 24px 80px #12233c30; }
+.live-app dialog::backdrop { background: #1a294249; backdrop-filter: blur(3px); }
+.live-app #dialog-content { max-height: calc(100dvh - 34px); }
+.live-app .dialog-head { padding: 18px 22px; gap: 12px; }
+.live-app .dialog-head h2 { font-size: 18px; font-weight: 600; line-height: 1.5; }
+.live-app .dialog-head .icon-btn { width: 32px; min-height: 32px; flex: none; padding: 0; border-radius: 8px; font-size: 24px; color: #6a778b; }
+.live-app .dialog-body { padding: 20px 22px; scrollbar-width: thin; scrollbar-color: #c6cfda transparent; }
+.live-app .dialog-body h3 { font-size: 15px; font-weight: 600; margin: 0 0 10px; }
+.live-app .dialog-body h4 { font-size: 14px; font-weight: 600; }
+.live-app .dialog-body p { font-size: 13px; line-height: 1.85; color: #526174; }
+.live-app .dialog-body .small { font-size: 12px; }
+.live-app .dialog-body .text-btn { text-align: left; }
+.live-app .dialog-body :is(ul, ol) { padding-left: 20px; font-size: 13px; color: #526174; line-height: 1.8; }
+.live-app .dialog-body li + li { margin-top: 8px; }
+.live-app .dialog-body details { font-size: 13px; }
+.live-app .dialog-foot { padding: 14px 22px; background: #fafbfd; gap: 8px; }
+.live-app .dialog-foot button { min-height: 36px; }
+.live-app .evidence { border-radius: 0 8px 8px 0; font-size: 13px; color: #6b572e; }
+.live-app .connection-row { flex-wrap: wrap; }
+.live-app .connection-row p { font-size: 12px; }
+.live-app .history-row p { font-size: 12px; color: var(--muted); }
+.live-app #toast { bottom: 38px; background: #26374f; border-radius: 10px; font-size: 13px; line-height: 1.7; }
+
+@container assistant-pane (max-width: 390px) {
+  .live-app .assistant-header { padding: 14px 16px; gap: 10px; min-height: 74px; }
+  .live-app .nav { padding: 0 12px 10px; }
+  .live-app .nav button { gap: 5px; }
+  .live-app .utility, .live-app .footer { padding-left: 16px; padding-right: 16px; }
+  .live-app .page { padding: 20px 16px 28px; }
+  .live-app .page h2 { font-size: 21px; }
+  .live-app .summary { padding: 14px; }
+  .live-app .summary-point { padding: 9px 10px; }
+  .live-app :is(.card, .profile-box, .focus-panel, .identity-panel) { padding: 15px; }
+  .live-app .email-card, .live-app .task-card { padding: 14px; }
+  .live-app .connection-btn { padding: 7px 8px; }
+  .live-app .legend small { display: block; margin: 4px 0 0; }
+}
+@media (max-width: 390px) {
+  .live-app .dialog-head { padding: 16px; }
+  .live-app .dialog-body { padding: 16px; }
+  .live-app .dialog-foot { padding: 12px 16px; }
+  .live-app .dialog-foot button { flex: 1 1 auto; }
+  .live-app .dialog-body .row { flex-wrap: wrap; }
+  .live-app .change-counts { flex-wrap: wrap; gap: 8px; }
+  .live-app .change-counts > div { flex-basis: 85px; padding: 10px; }
+}
