@@ -1,0 +1,29 @@
+# Local secrets and runtime configuration (NEVER commit)
+.env
+.env.*
+!.env.example
+
+# Local HTTPS development certificates and private keys
+certs/
+certs-*/
+*.pem
+*.key
+*.cer
+*.crt
+*.pfx
+*.p12
+
+# Local runtime state, DPAPI encrypted tokens, and logs
+.local/
+*.dpapi
+*.log
+
+# Dependencies and OS artifacts
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Release archives
+*.zip
+*.sha256

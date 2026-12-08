@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+           xsi:type="MailApp">
+  <Id>e429915c-f20e-4b63-8dbe-0cbe0efdc425</Id>
+  <Version>0.7.1.0</Version>
+  <ProviderName>Priority Assistant</ProviderName>
+  <DefaultLocale>zh-CN</DefaultLocale>
+  <DisplayName DefaultValue="优先助手"/>
+  <Description DefaultValue="整理邮件概览、分类、待办与个人关注，保留原文依据和可撤销的纠正。"/>
+  <IconUrl DefaultValue="https://127.0.0.1:3210/assets/icon-64.png"/>
+  <HighResolutionIconUrl DefaultValue="https://127.0.0.1:3210/assets/icon-128.png"/>
+  <Hosts><Host Name="Mailbox"/></Hosts>
+  <Requirements><Sets><Set Name="Mailbox" MinVersion="1.1"/></Sets></Requirements>
+  <FormSettings>
+    <Form xsi:type="ItemRead">
+      <DesktopSettings>
+        <SourceLocation DefaultValue="https://127.0.0.1:3210/?host=outlook"/>
+        <RequestedHeight>450</RequestedHeight>
+      </DesktopSettings>
+    </Form>
+  </FormSettings>
+  <Permissions>ReadItem</Permissions>
+  <Rule xsi:type="RuleCollection" Mode="Or">
+    <Rule xsi:type="ItemIs" ItemType="Message" FormType="Read"/>
+  </Rule>
+  <DisableEntityHighlighting>false</DisableEntityHighlighting>
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/mailappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Requirements><bt:Sets DefaultMinVersion="1.3"><bt:Set Name="Mailbox"/></bt:Sets></Requirements>
+    <Hosts>
+      <Host xsi:type="MailHost">
+        <DesktopFormFactor>
+          <FunctionFile resid="Commands.Url"/>
+          <ExtensionPoint xsi:type="MessageReadCommandSurface">
+            <OfficeTab id="TabDefault">
+              <Group id="PriorityAssistant.Group">
+                <Label resid="Group.Label"/>
+                <Control xsi:type="Button" id="PriorityAssistant.Open">
+                  <Label resid="Pane.Label"/>
+                  <Supertip><Title resid="Pane.Label"/><Description resid="Pane.Tooltip"/></Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.16"/>
+                    <bt:Image size="32" resid="Icon.32"/>
+                    <bt:Image size="80" resid="Icon.80"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane"><SourceLocation resid="Pane.Url"/></Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="Icon.16" DefaultValue="https://127.0.0.1:3210/assets/icon-16.png"/>
+        <bt:Image id="Icon.32" DefaultValue="https://127.0.0.1:3210/assets/icon-32.png"/>
+        <bt:Image id="Icon.80" DefaultValue="https://127.0.0.1:3210/assets/icon-80.png"/>
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="Commands.Url" DefaultValue="https://127.0.0.1:3210/commands.html"/>
+        <bt:Url id="Pane.Url" DefaultValue="https://127.0.0.1:3210/?host=outlook"/>
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="Group.Label" DefaultValue="优先助手"/>
+        <bt:String id="Pane.Label" DefaultValue="打开优先助手"/>
+      </bt:ShortStrings>
+      <bt:LongStrings><bt:String id="Pane.Tooltip" DefaultValue="查看邮件概览、分类、待办与偏好，并核查当前邮件。"/></bt:LongStrings>
+    </Resources>
+    <VersionOverrides xmlns="http://schemas.microsoft.com/office/mailappversionoverrides/1.1" xsi:type="VersionOverridesV1_1">
+      <Requirements><bt:Sets DefaultMinVersion="1.5"><bt:Set Name="Mailbox"/></bt:Sets></Requirements>
+      <Hosts>
+        <Host xsi:type="MailHost">
+          <DesktopFormFactor>
+            <FunctionFile resid="Commands.Url"/>
+            <ExtensionPoint xsi:type="MessageReadCommandSurface">
+              <OfficeTab id="TabDefault">
+                <Group id="PriorityAssistant.Group">
+                  <Label resid="Group.Label"/>
+                  <Control xsi:type="Button" id="PriorityAssistant.Open">
+                    <Label resid="Pane.Label"/>
+                    <Supertip><Title resid="Pane.Label"/><Description resid="Pane.Tooltip"/></Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="Icon.16"/>
+                      <bt:Image size="32" resid="Icon.32"/>
+                      <bt:Image size="80" resid="Icon.80"/>
+                    </Icon>
+                    <Action xsi:type="ShowTaskpane">
+                      <SourceLocation resid="Pane.Url"/>
+                      <SupportsPinning>true</SupportsPinning>
+                    </Action>
+                  </Control>
+                </Group>
+              </OfficeTab>
+            </ExtensionPoint>
+          </DesktopFormFactor>
+        </Host>
+      </Hosts>
+      <Resources>
+        <bt:Images>
+          <bt:Image id="Icon.16" DefaultValue="https://127.0.0.1:3210/assets/icon-16.png"/>
+          <bt:Image id="Icon.32" DefaultValue="https://127.0.0.1:3210/assets/icon-32.png"/>
+          <bt:Image id="Icon.80" DefaultValue="https://127.0.0.1:3210/assets/icon-80.png"/>
+        </bt:Images>
+        <bt:Urls>
+          <bt:Url id="Commands.Url" DefaultValue="https://127.0.0.1:3210/commands.html"/>
+          <bt:Url id="Pane.Url" DefaultValue="https://127.0.0.1:3210/?host=outlook"/>
+        </bt:Urls>
+        <bt:ShortStrings>
+          <bt:String id="Group.Label" DefaultValue="优先助手"/>
+          <bt:String id="Pane.Label" DefaultValue="打开优先助手"/>
+        </bt:ShortStrings>
+        <bt:LongStrings><bt:String id="Pane.Tooltip" DefaultValue="查看邮件概览、分类、待办与偏好，并核查当前邮件。"/></bt:LongStrings>
+      </Resources>
+    </VersionOverrides>
+  </VersionOverrides>
+</OfficeApp>

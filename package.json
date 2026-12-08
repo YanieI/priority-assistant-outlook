@@ -1,0 +1,17 @@
+{
+  "name": "priority-assistant-outlook",
+  "version": "0.7.1",
+  "private": true,
+  "type": "module",
+  "description": "优先助手 Outlook 加载项与本地 API 网关",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "check:manifest": "node scripts/validate-manifest.mjs",
+    "prepare:outlook": "pwsh -NoProfile -File scripts/prepare-outlook.ps1",
+    "check:outlook": "pwsh -NoProfile -File scripts/diagnose-outlook.ps1"
+  }
+}
